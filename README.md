@@ -34,14 +34,15 @@ All employee names and accounts used in this environment are fictional test data
 - [x] Installed Active Directory Domain Services and promoted the server to a domain controller.
 - [x] Created the Active Directory domain `fntbank.local`.
 - [x] Configured the domain controller network interface to use custom DNS pointing to its own private IP address (`172.16.0.4`).
+- [x] Verified that the custom DNS setting (`172.16.0.4`) was saved on the Azure network interface.
 
 ### In Progress / Next Steps
 
-- [ ] Verify the saved DNS configuration and name resolution.
-- [ ] Review or configure the Azure network security group (NSG) rules required for the lab.
 - [ ] Deploy a Windows client virtual machine in the same virtual network.
 - [ ] Configure the client to use the domain controller for DNS.
-- [ ] Test network connectivity and join the client to `fntbank.local`.
+- [ ] Test network connectivity and DNS name resolution between the client and domain controller.
+- [ ] Join the client to `fntbank.local`.
+- [ ] Review or configure the Azure network security group (NSG) rules required for the lab.
 - [ ] Create department organizational units and fictional employee accounts.
 - [ ] Create department security groups and configure access to shared folders.
 - [ ] Test account lockout, unlock, password reset, and account enable/disable procedures.
