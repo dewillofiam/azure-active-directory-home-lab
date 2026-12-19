@@ -2,7 +2,7 @@
 
 ## Project Status
 
-<badge>Fresh rebuild starting</badge>
+**Status: Fresh rebuild starting**
 
 This repository documents a new Azure Active Directory home lab for a fictional financial institution, First National Bank (FNTBANK).
 
