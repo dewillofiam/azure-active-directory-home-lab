@@ -35,7 +35,7 @@ These are planned test accounts. They will be documented as created only after t
 - [x] Configure the server's private IPv4 address as Static (`10.0.0.4`).
 - [x] Set the FNT-DC01 network interface DNS mode to Virtual network inherited (temporary, before AD DS/DNS setup).
 - [x] Add an inbound RDP rule restricted to the administrator's current public IP (`/32`) on TCP port `3389`.
-- [ ] Verify the RDP connection from the Windows workstation. (Security rule configured and screenshot uploaded; connection not yet tested.)
+- [x] Verify the RDP connection from the Windows workstation. (Successful sign-in verified; Server Manager dashboard opened.)
 - [ ] Configure DNS for the domain controller after installing AD DS.
 
 ### Deploying Active Directory
@@ -71,7 +71,7 @@ Screenshots and supporting notes are organized by stage:
 - `screenshots/network-testing/`
 - `documentation/`
 
-The verified deployment, static private IP, inherited DNS mode, and RDP access rule are recorded in the [Azure build log](documentation/build-log.md).
+The verified deployment, static private IP, inherited DNS mode, restricted RDP rule, and successful remote sign-in are recorded in the [Azure build log](documentation/build-log.md).
 
 ### Azure infrastructure evidence
 
@@ -85,10 +85,11 @@ The following screenshots are visible in `screenshots/azure-infrastructure/`:
 6. `06 fnt dc01 static private ip.png`
 7. `07 fnt-dc01 dns inherited.png`
 8. `08 fnt-dc01 rdp rule.png`
+9. `09 fnt-dc01 server manager dashboard.webp` (successful RDP sign-in)
 
-The screenshots show the resource group and network, successful VM deployment, the VM running, its private IPv4 address configured as Static (`10.0.0.4`), the NIC DNS mode set to Virtual network inherited, and the restricted inbound RDP rule. The RDP rule is configured, but a successful RDP session has not yet been tested.
+The screenshots show the resource group and network, successful VM deployment, the VM running, its private IPv4 address configured as Static (`10.0.0.4`), the NIC DNS mode set to Virtual network inherited, and the restricted inbound RDP rule. A successful RDP session was then verified by signing in to `FNT-DC01` and opening Server Manager.
 
-Only screenshots that support the current rebuild should be included. Hide personal account information, subscription identifiers, public IP details, and source IP addresses before publishing. Never commit passwords, keys, or secrets.
+Only screenshots that support the current rebuild should be included. Hide personal account information, subscription identifiers, public IP details, and source IP addresses before publishing. The Server Manager screenshot's floating RDP toolbar must be redacted before upload. Never commit passwords, keys, or secrets.
 
 ## Working Method
 
