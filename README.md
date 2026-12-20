@@ -2,11 +2,11 @@
 
 ## Project Status
 
-**Status: Fresh rebuild starting**
+**Status: Fresh rebuild in progress**
 
 This repository documents a new Azure Active Directory home lab for a fictional financial institution, First National Bank (FNTBANK).
 
-The previous Azure environment was deleted. This rebuild starts with no Azure lab resources currently documented as deployed. Only steps completed during this rebuild will be recorded here.
+The environment is being rebuilt from scratch. No existing server or domain controller is being assumed. The first server being prepared is named `FNT-DC01`.
 
 ## Project Goals
 
@@ -29,18 +29,35 @@ These are planned test accounts. They will be documented as created only after t
 
 ## Progress Tracker
 
-No Azure build steps have been completed or verified in this fresh rebuild yet.
+### Preparing AD infrastructure in Azure
 
 - [ ] Create Azure resource group.
 - [ ] Create virtual network and subnet.
-- [ ] Deploy Windows Server 2022 virtual machine.
+- [ ] Deploy the first Windows Server 2022 virtual machine (`FNT-DC01`).
 - [ ] Configure and verify the server's private IP and DNS.
-- [ ] Install AD DS and promote the server to a domain controller.
-- [ ] Create the domain, organizational units, users, and security groups.
-- [ ] Deploy a Windows client in the lab network.
-- [ ] Configure client DNS, test connectivity, and join the domain.
-- [ ] Complete account lockout, unlock, password reset, and enable/disable exercises.
-- [ ] Complete network traffic inspection and Azure network security group exercises.
+- [ ] Verify server connectivity.
+
+### Deploying Active Directory
+
+- [ ] Install AD DS.
+- [ ] Create the domain and promote `FNT-DC01` to a domain controller.
+- [ ] Create organizational units and a separate administrative account.
+- [ ] Deploy a Windows client and join it to the domain.
+- [ ] Create employee accounts and department groups.
+
+### Account security
+
+- [ ] Configure account lockout policy.
+- [ ] Test account lockout and unlock.
+- [ ] Practice password resets.
+- [ ] Disable and re-enable accounts.
+- [ ] Inspect relevant Windows event logs.
+
+### Network activities
+
+- [ ] Inspect ICMP, SSH, DHCP, DNS, and RDP traffic with Wireshark.
+- [ ] Test the effect of Azure network security group rules on connectivity.
+
 - [ ] Add evidence and notes for each completed stage.
 
 ## Screenshot and Documentation Structure
@@ -55,11 +72,13 @@ Screenshots and supporting notes will be added as each stage is completed:
 - `screenshots/network-testing/`
 - `documentation/`
 
-Only screenshots that support the current rebuild will be added. Sensitive information such as passwords, credentials, public IP addresses, and personal connection details must be hidden before uploading.
+The first server's Review + create settings are recorded in [the build log](documentation/build-log.md). The VM has **not** yet been deployed. The corresponding screenshot should be saved as `screenshots/azure-infrastructure/02-fnt-dc01-review-create.webp` after sensitive details are hidden.
+
+Only screenshots that support the current rebuild will be added. Passwords, credentials, public IP addresses, subscription identifiers, and personal connection details must be hidden before uploading.
 
 ## Working Method
 
-Each stage will be completed and verified before moving to the next one. Screenshots will be reviewed, given descriptive filenames, and uploaded to the matching folder. This README will be updated to reflect verified progress only.
+Each stage will be completed and verified against the original lab checklist before moving to the next one. Screenshots will be reviewed, given descriptive filenames, and uploaded to the matching folder. This README will reflect verified progress only.
 
 ## Security and Cost Notes
 
