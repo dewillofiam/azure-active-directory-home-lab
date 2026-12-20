@@ -85,7 +85,7 @@ The screenshot `08 fnt-dc01 rdp rule.png` has now been uploaded and was verified
 
 ### Successful RDP sign-in verification
 
-On December 19, 2026, the user connected from the Windows workstation to `FNT-DC01` using Remote Desktop. The Windows Server desktop loaded and the Server Manager Dashboard was visible. This confirms that remote administration access is working through the restricted inbound RDP rule. The original screenshot shows the public IP in the floating RDP toolbar and must be redacted before it is published. Planned evidence filename: `screenshots/azure-infrastructure/09 fnt-dc01 server manager dashboard.webp`.
+On December 19, 2026, the user connected from the Windows workstation to `FNT-DC01` using Remote Desktop. The Windows Server desktop loaded and the Server Manager Dashboard was visible. This confirms that remote administration access is working through the restricted inbound RDP rule. The original screenshot shows the public IP in the floating RDP toolbar and must be redacted before it is published. Planned evidence filename after redaction: `screenshots/azure-infrastructure/09 fnt-dc01 server manager dashboard.webp`. The image has not yet been uploaded to GitHub.
 
 ### Remaining work in this infrastructure stage
 
