@@ -98,3 +98,36 @@ On December 19, 2026, the user connected from the Windows workstation to `FNT-DC
 - Before publishing screenshots, hide personal account information, subscription identifiers, public IP details, and source IP addresses.
 - Do not include passwords, keys, or other secrets.
 - Deleting the VM later does not automatically guarantee that separately managed disks, public IP resources, or other billable resources are deleted. Review the resource group at project cleanup.
+
+
+## Active Directory domain controller setup
+
+**Stage:** Deploying Active Directory  
+**Status:** AD DS and DNS role installation succeeded on `FNT-DC01`. The server was promoted to a domain controller, restarted, and signed in again. Active Directory Users and Computers now displays the domain `fntbank.local`. This confirms that the domain is present in the directory management console.
+
+### Roles installed
+
+- **Active Directory Domain Services (AD DS):** Installation completed successfully.
+- **DNS Server:** Selected and installed alongside AD DS for domain name resolution.
+
+### Domain promotion and verification
+
+- Target server: `FNT-DC01`
+- DNS domain name shown in Active Directory Users and Computers: `fntbank.local`
+- NetBIOS domain name used during promotion: `FNTBANK`
+- Verification: Active Directory Users and Computers opened successfully and displayed the `fntbank.local` domain with the default containers, including Builtin, Computers, Domain Controllers, Managed Service Accounts, and Users.
+
+### Current screenshot evidence
+
+The latest verification screenshot shows Active Directory Users and Computers with `fntbank.local` expanded. The screenshot was reviewed in the conversation but has **not yet been uploaded to GitHub**. Before publishing it, redact the public IP displayed in the Remote Desktop connection toolbar.
+
+Suggested filename: `screenshots/active-directory/01 fntbank domain verified.webp`
+
+### Next tasks
+
+1. Create the departmental organizational units: IT, Finance, and Management.
+2. Verify the OU structure.
+3. Create the planned employee accounts and assign them to the appropriate departments.
+4. Continue with the account-security and network-activity exercises in the original lab checklist.
+
+**Progress note:** This section records the later, verified AD DS installation and domain-promotion progress. It supersedes the earlier build-log statements that AD DS installation and domain creation were still pending. The earlier Azure infrastructure and networking records remain as historical evidence.
