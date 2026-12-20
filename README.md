@@ -33,7 +33,8 @@ These are planned test accounts. They will be documented as created only after t
 - [x] Create virtual network (`FNTBANK-VNET`) and subnet (`default`, `10.0.0.0/24`).
 - [x] Deploy Windows Server 2022 virtual machine (`FNT-DC01`).
 - [x] Configure the server's private IPv4 address as Static (`10.0.0.4`).
-- [ ] Configure DNS for the domain controller.
+- [x] Set the FNT-DC01 network interface DNS mode to Virtual network inherited (temporary, before AD DS/DNS setup).
+- [ ] Configure DNS for the domain controller after installing AD DS.
 - [ ] Verify server connectivity and secure remote administration access.
 
 ### Deploying Active Directory
