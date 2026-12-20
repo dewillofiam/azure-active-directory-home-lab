@@ -40,8 +40,8 @@ These are planned test accounts. They will be documented as created only after t
 
 ### Deploying Active Directory
 
-- [ ] Install AD DS.
-- [ ] Create the domain and promote `FNT-DC01` to a domain controller.
+- [x] Install AD DS and DNS Server roles on `FNT-DC01`.
+- [x] Create the `fntbank.local` domain and promote `FNT-DC01` to a domain controller.
 - [ ] Create organizational units and a separate administrative account.
 - [ ] Deploy a Windows client and join it to the domain.
 - [ ] Create employee accounts and department groups.
@@ -65,13 +65,13 @@ Screenshots and supporting notes are organized by stage:
 
 - `screenshots/azure-infrastructure/`
 - `screenshots/networking-dns/`
-- `screenshots/active-directory/`
+- `screenshots/active-directory/` (includes `01 fntbank domain verified.png`)
 - `screenshots/client-domain-join/`
 - `screenshots/account-security/`
 - `screenshots/network-testing/`
 - `documentation/`
 
-The verified deployment, static private IP, inherited DNS mode, restricted RDP rule, and successful remote sign-in are recorded in the [Azure build log](documentation/build-log.md).
+The verified Azure deployment, static private IP, restricted RDP access, AD DS/DNS role installation, and `fntbank.local` domain verification are recorded in the [build log](documentation/build-log.md).
 
 ### Azure infrastructure evidence
 
