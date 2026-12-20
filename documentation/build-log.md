@@ -4,7 +4,7 @@
 
 **Date:** December 19, 2026  
 **Stage:** Preparing AD infrastructure in Azure  
-**Status:** The first Windows Server VM is deployed and running. Its private IPv4 address is configured as Static. DNS on the network interface is set to Virtual network inherited. Domain DNS setup and Active Directory installation are still pending.
+**Status:** The first Windows Server VM is deployed and running. Its private IPv4 address is configured as Static. DNS on the network interface is set to Virtual network inherited. A restricted inbound RDP rule has been added. The RDP connection itself has not yet been verified. Domain DNS setup and Active Directory installation are still pending.
 
 ### VM configuration
 
@@ -41,9 +41,34 @@ In the network interface's **IP configurations** page, the primary IPv4 configur
 - Private IP address: `10.0.0.4`
 - Allocation: **Static**
 
+### Network interface DNS setting
+
+On December 19, 2026, the DNS servers page for network interface `fnt-dc01447` was checked. **Virtual network inherited** was selected, and the custom DNS option was not selected. The applied DNS servers display showed `None` at the time of review. This is the intended temporary configuration before AD DS and DNS are installed on `FNT-DC01`. After the domain controller DNS service is configured, the lab will point the appropriate network interfaces/clients to `10.0.0.4` and verify name resolution.
+
+### Restricted RDP inbound rule
+
+On December 19, 2026, an inbound security rule was added to network security group `FNT-DC01-nsg`, attached to the VM's network interface.
+
+| Setting | Configured value |
+|---|---|
+| Rule name | `Allow-RDP-MyIP` |
+| Priority | `300` |
+| Source | IP Addresses |
+| Source address | Administrator's current public IP, restricted with `/32` |
+| Source port ranges | `*` |
+| Destination | Any |
+| Service | RDP |
+| Destination port | `3389` |
+| Protocol | TCP |
+| Action | Allow |
+
+The Azure Network settings page subsequently displayed the rule under **Inbound port rules** with port `3389`, protocol TCP, the restricted `/32` source, and action Allow. This verifies that the rule was added. It does not yet verify a successful RDP session. The source IP may change, in which case the rule must be updated to the current trusted public IP before connecting.
+
+The screenshot should be stored as `screenshots/azure-infrastructure/08 fnt-dc01 rdp rule.png` after sensitive IP information is redacted. The original capture includes public IP values and should not be published unredacted.
+
 ### Screenshot evidence uploaded
 
-The following files were visible in the GitHub folder `screenshots/azure-infrastructure/` on December 19, 2026:
+The following files were visible in the GitHub folder `screenshots/azure-infrastructure/`:
 
 | File | Evidence |
 |---|---|
@@ -53,21 +78,19 @@ The following files were visible in the GitHub folder `screenshots/azure-infrast
 | `04 fnt dc01 deployment complete.png` | Successful VM deployment |
 | `05 fnt dc01 overview running.png` | VM Overview showing Running status |
 | `06 fnt dc01 static private ip.png` | IP configuration showing `10.0.0.4 (Static)` |
+| `07 fnt-dc01 dns inherited.png` | NIC DNS mode set to Virtual network inherited |
 
-The GitHub folder listing was checked after upload and showed all six files. The intermediate screenshot showing the private address as Dynamic was not retained as final evidence because the Static configuration is the verified end state.
-
-### Network interface DNS setting
-
-On December 19, 2026, the DNS servers page for network interface `fnt-dc01447` was checked. **Virtual network inherited** was selected, and the custom DNS option was not selected. The applied DNS servers display showed `None` at the time of review. This is the intended temporary configuration before AD DS and DNS are installed on `FNT-DC01`. After the domain controller DNS service is configured, the lab will point the appropriate network interfaces/clients to `10.0.0.4` and verify name resolution.
+The RDP rule screenshot is documented above but has not yet been uploaded to the repository. Do not treat it as uploaded until it appears in the GitHub folder listing.
 
 ### Remaining work in this infrastructure stage
 
-1. Configure DNS for the Active Directory domain controller.
-2. Verify server connectivity and secure remote administration access.
-3. Continue with AD DS installation and domain creation only after network configuration is verified.
+1. Verify the RDP connection from the trusted workstation.
+2. Configure DNS for the Active Directory domain controller after AD DS installation.
+3. Verify server connectivity and name resolution.
+4. Continue with AD DS installation and domain creation only after network configuration is verified.
 
 ### Security and cost notes
 
-- Before publishing screenshots, hide personal account information, subscription identifiers, and public IP details where practical.
+- Before publishing screenshots, hide personal account information, subscription identifiers, public IP details, and source IP addresses.
 - Do not include passwords, keys, or other secrets.
 - Deleting the VM later does not automatically guarantee that separately managed disks, public IP resources, or other billable resources are deleted. Review the resource group at project cleanup.
