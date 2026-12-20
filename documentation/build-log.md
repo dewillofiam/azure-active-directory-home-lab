@@ -68,7 +68,7 @@ The screenshot should be stored as `screenshots/azure-infrastructure/08 fnt-dc01
 
 ### Screenshot evidence uploaded
 
-The following files were visible in the GitHub folder `screenshots/azure-infrastructure/`:
+The following files were visible in the GitHub folder `screenshots/azure-infrastructure/` after the RDP evidence upload:
 
 | File | Evidence |
 |---|---|
@@ -79,8 +79,9 @@ The following files were visible in the GitHub folder `screenshots/azure-infrast
 | `05 fnt dc01 overview running.png` | VM Overview showing Running status |
 | `06 fnt dc01 static private ip.png` | IP configuration showing `10.0.0.4 (Static)` |
 | `07 fnt-dc01 dns inherited.png` | NIC DNS mode set to Virtual network inherited |
+| `08 fnt-dc01 rdp rule.png` | Restricted inbound RDP rule (`Allow-RDP-MyIP`) visible in the NSG rules list |
 
-The RDP rule screenshot is documented above but has not yet been uploaded to the repository. Do not treat it as uploaded until it appears in the GitHub folder listing.
+The screenshot `08 fnt-dc01 rdp rule.png` has now been uploaded and was verified in the GitHub folder listing on December 19, 2026. The screenshot shows the inbound rule in the NSG rules list. The connection itself remains untested.
 
 ### Remaining work in this infrastructure stage
 
