@@ -85,9 +85,8 @@ The following screenshots are visible in `screenshots/azure-infrastructure/`:
 6. `06 fnt dc01 static private ip.png`
 7. `07 fnt-dc01 dns inherited.png`
 8. `08 fnt-dc01 rdp rule.png`
-9. `09 fnt-dc01 server manager dashboard.webp` (successful RDP sign-in)
 
-The screenshots show the resource group and network, successful VM deployment, the VM running, its private IPv4 address configured as Static (`10.0.0.4`), the NIC DNS mode set to Virtual network inherited, and the restricted inbound RDP rule. A successful RDP session was then verified by signing in to `FNT-DC01` and opening Server Manager.
+The screenshots show the resource group and network, successful VM deployment, the VM running, its private IPv4 address configured as Static (`10.0.0.4`), the NIC DNS mode set to Virtual network inherited, and the restricted inbound RDP rule. A successful RDP session was then verified by signing in to `FNT-DC01` and opening Server Manager. The corresponding screenshot is pending redaction and upload.
 
 Only screenshots that support the current rebuild should be included. Hide personal account information, subscription identifiers, public IP details, and source IP addresses before publishing. The Server Manager screenshot's floating RDP toolbar must be redacted before upload. Never commit passwords, keys, or secrets.
 
