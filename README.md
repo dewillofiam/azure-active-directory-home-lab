@@ -35,7 +35,7 @@ These are planned test accounts. They will be documented as created only after t
 - [x] Configure the server's private IPv4 address as Static (`10.0.0.4`).
 - [x] Set the FNT-DC01 network interface DNS mode to Virtual network inherited (temporary, before AD DS/DNS setup).
 - [x] Add an inbound RDP rule restricted to the administrator's current public IP (`/32`) on TCP port `3389`.
-- [ ] Verify the RDP connection from the Windows workstation.
+- [ ] Verify the RDP connection from the Windows workstation. (Security rule configured and screenshot uploaded; connection not yet tested.)
 - [ ] Configure DNS for the domain controller after installing AD DS.
 
 ### Deploying Active Directory
@@ -84,8 +84,9 @@ The following screenshots are visible in `screenshots/azure-infrastructure/`:
 5. `05 fnt dc01 overview running.png`
 6. `06 fnt dc01 static private ip.png`
 7. `07 fnt-dc01 dns inherited.png`
+8. `08 fnt-dc01 rdp rule.png`
 
-The screenshots show the resource group and network, successful VM deployment, the VM running, its private IPv4 address configured as Static (`10.0.0.4`), and the NIC DNS mode set to Virtual network inherited. The RDP rule has now been added and is documented in the build log; its screenshot will be added after the image is safely prepared for publication.
+The screenshots show the resource group and network, successful VM deployment, the VM running, its private IPv4 address configured as Static (`10.0.0.4`), the NIC DNS mode set to Virtual network inherited, and the restricted inbound RDP rule. The RDP rule is configured, but a successful RDP session has not yet been tested.
 
 Only screenshots that support the current rebuild should be included. Hide personal account information, subscription identifiers, public IP details, and source IP addresses before publishing. Never commit passwords, keys, or secrets.
 
