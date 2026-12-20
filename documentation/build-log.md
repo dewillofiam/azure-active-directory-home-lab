@@ -1,43 +1,59 @@
 # Azure Lab Build Log
 
-## Rebuild checkpoint: first server deployment
+## Fresh rebuild: first server deployed and private IP configured
 
 **Date:** December 19, 2026  
-**Stage:** Preparing the first Windows Server virtual machine  
-**Status:** Configuration reviewed; deployment not yet submitted.
+**Stage:** Preparing AD infrastructure in Azure  
+**Status:** The first Windows Server VM is deployed and running. Its private IPv4 address has been changed to Static. DNS configuration and Active Directory installation are still pending.
 
-### VM configuration shown on the Azure Review + create page
+### VM configuration
 
-| Setting | Value |
+| Setting | Verified value |
 |---|---|
-| Subscription | Azure subscription 1 |
 | Resource group | `FNTBANK-RG` |
-| Virtual machine name | `FNT-DC01` |
+| VM name | `FNT-DC01` |
 | Region | Central US |
-| Availability option | Availability zone |
 | Availability zone | 1 |
-| Image | Windows Server 2022 Datacenter |
+| Operating system | Windows Server 2022 Datacenter |
 | VM size | Standard D2als_v6 |
-| Estimated compute rate shown | $0.1830/hour |
+| vCPUs / memory | 2 vCPUs / 4 GiB |
+| Virtual network | `FNTBANK-VNET` |
+| Subnet | `default` (`10.0.0.0/24`) |
+| Network interface | `fnt-dc01447` |
+| Private IPv4 address | `10.0.0.4` |
+| Private IP allocation | Static |
+| VM status at verification | Running |
+| VM agent status | Ready |
+| DNS name | Not configured |
 
-### Network selection shown during VM setup
+### Deployment verification
+
+Azure displayed **Your deployment is complete** for deployment `CreateVirtualMachine-FNT-DC01`. The VM Overview page then showed `FNT-DC01` with status **Running** and Windows Server 2022 Datacenter.
+
+### Static private IP verification
+
+In the network interface's **IP configurations** page, the primary IPv4 configuration `ipconfig1` was verified as:
 
 - Virtual network: `FNTBANK-VNET`
 - Subnet: `default` (`10.0.0.0/24`)
-- Public IP selection: a new public IP named `FNT-DC01-ip`
-- NIC network security group: None selected in the visible portion of the form
-- Public inbound ports: None
+- Private IP address: `10.0.0.4`
+- Allocation: **Static**
 
-### Important status note
+### Remaining work in this infrastructure stage
 
-The screenshot shows the **Review + create** page only. The **Create** button had not yet been clicked, so this VM must not be described as deployed, running, or configured as a domain controller.
+1. Configure DNS for the Active Directory domain controller.
+2. Verify connectivity and remote administration access.
+3. Continue with AD DS installation and domain creation only after the network configuration is verified.
 
-This is the first server in the fresh rebuild. After deployment, the next checklist steps are to verify the VM deployment, connect to the server, configure the required network settings, and then install AD DS and promote the server.
+### Screenshot evidence to add
 
-### Evidence filename
+Save the reviewed screenshots in `screenshots/azure-infrastructure/` with these filenames:
 
-The review-page screenshot is being tracked as:
+- `02-fnt-dc01-review-create.webp` — VM configuration review.
+- `03-fnt-dc01-deployment-complete.webp` — Azure deployment completion.
+- `04-fnt-dc01-overview-running.webp` — VM Overview showing Running status.
+- `05-fnt-dc01-static-private-ip.webp` — IP configuration showing `10.0.0.4 (Static)`.
 
-`screenshots/azure-infrastructure/02-fnt-dc01-review-create.webp`
+The intermediate screenshot showing the address as Dynamic is not needed in the portfolio evidence because the final Static state is the relevant result.
 
-Before publishing the image, verify that no account email, subscription identifier, public IP, or other sensitive details are visible.
+Before publishing screenshots, hide personal account information, subscription identifiers, and public IP details. Do not include passwords, keys, or other secrets.
