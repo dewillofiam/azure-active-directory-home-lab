@@ -4,7 +4,7 @@
 
 **Status: Fresh rebuild in progress**
 
-This repository documents a new Azure Active Directory home lab for a fictional financial institution, First National Bank (FNTBANK). The environment is being rebuilt from scratch, starting with the Azure network and the first Windows Server VM.
+This repository documents a new Azure Active Directory home lab for a fictional financial institution, First National Bank (FNTBANK). The environment is being rebuilt from scratch, beginning with Azure infrastructure and the first Windows Server virtual machine.
 
 ## Project Goals
 
@@ -17,7 +17,7 @@ This repository documents a new Azure Active Directory home lab for a fictional 
 
 ## Lab Scenario
 
-The environment will represent a small bank with three fictional departments:
+The environment represents a small bank with three fictional departments:
 
 - **IT:** John Smith (`jsmith`)
 - **Finance:** Michael Johnson (`mjohnson`)
@@ -31,10 +31,10 @@ These are planned test accounts. They will be documented as created only after t
 
 - [x] Create Azure resource group (`FNTBANK-RG`).
 - [x] Create virtual network (`FNTBANK-VNET`) and subnet (`default`, `10.0.0.0/24`).
-- [x] Deploy the first Windows Server 2022 virtual machine (`FNT-DC01`).
+- [x] Deploy Windows Server 2022 virtual machine (`FNT-DC01`).
 - [x] Configure the server's private IPv4 address as Static (`10.0.0.4`).
 - [ ] Configure DNS for the domain controller.
-- [ ] Verify server connectivity and remote administration access.
+- [ ] Verify server connectivity and secure remote administration access.
 
 ### Deploying Active Directory
 
@@ -71,12 +71,18 @@ Screenshots and supporting notes are organized by stage:
 
 The verified deployment and static private IP details are recorded in the [Azure build log](documentation/build-log.md).
 
-Screenshots for the current infrastructure stage are planned with these names:
+### Azure infrastructure evidence
 
-- `02-fnt-dc01-review-create.webp`
-- `03-fnt-dc01-deployment-complete.webp`
-- `04-fnt-dc01-overview-running.webp`
-- `05-fnt-dc01-static-private-ip.webp`
+The following screenshots are visible in `screenshots/azure-infrastructure/`:
+
+1. `01 resource group created.png`
+2. `02 virtual network configuration screenshot.png`
+3. `03 network deployed.png`
+4. `04 fnt dc01 deployment complete.png`
+5. `05 fnt dc01 overview running.png`
+6. `06 fnt dc01 static private ip.png`
+
+The last two screenshots show the VM running and its private IPv4 address configured as Static (`10.0.0.4`). The earlier dynamic-IP intermediate state is not needed as final evidence.
 
 Only screenshots that support the current rebuild should be included. Hide personal account information, subscription identifiers, and public IP details before publishing. Never commit passwords, keys, or secrets.
 
