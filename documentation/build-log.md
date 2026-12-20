@@ -4,7 +4,7 @@
 
 **Date:** December 19, 2026  
 **Stage:** Preparing AD infrastructure in Azure  
-**Status:** The first Windows Server VM is deployed and running. Its private IPv4 address has been changed to Static. DNS configuration and Active Directory installation are still pending.
+**Status:** The first Windows Server VM is deployed and running. Its private IPv4 address is configured as Static. DNS configuration and Active Directory installation are still pending.
 
 ### VM configuration
 
@@ -28,7 +28,7 @@
 
 ### Deployment verification
 
-Azure displayed **Your deployment is complete** for deployment `CreateVirtualMachine-FNT-DC01`. The VM Overview page then showed `FNT-DC01` with status **Running** and Windows Server 2022 Datacenter.
+Azure displayed **Your deployment is complete** for deployment `CreateVirtualMachine-FNT-DC01`. The VM Overview page showed `FNT-DC01` with status **Running** and operating system Windows Server 2022 Datacenter.
 
 ### Static private IP verification
 
@@ -39,21 +39,29 @@ In the network interface's **IP configurations** page, the primary IPv4 configur
 - Private IP address: `10.0.0.4`
 - Allocation: **Static**
 
+### Screenshot evidence uploaded
+
+The following files were visible in the GitHub folder `screenshots/azure-infrastructure/` on December 19, 2026:
+
+| File | Evidence |
+|---|---|
+| `01 resource group created.png` | Azure resource group creation |
+| `02 virtual network configuration screenshot.png` | Virtual network configuration |
+| `03 network deployed.png` | Successful virtual network deployment |
+| `04 fnt dc01 deployment complete.png` | Successful VM deployment |
+| `05 fnt dc01 overview running.png` | VM Overview showing Running status |
+| `06 fnt dc01 static private ip.png` | IP configuration showing `10.0.0.4 (Static)` |
+
+The GitHub folder listing was checked after upload and showed all six files. The intermediate screenshot showing the private address as Dynamic was not retained as final evidence because the Static configuration is the verified end state.
+
 ### Remaining work in this infrastructure stage
 
 1. Configure DNS for the Active Directory domain controller.
-2. Verify connectivity and remote administration access.
-3. Continue with AD DS installation and domain creation only after the network configuration is verified.
+2. Verify server connectivity and secure remote administration access.
+3. Continue with AD DS installation and domain creation only after network configuration is verified.
 
-### Screenshot evidence to add
+### Security and cost notes
 
-Save the reviewed screenshots in `screenshots/azure-infrastructure/` with these filenames:
-
-- `02-fnt-dc01-review-create.webp` — VM configuration review.
-- `03-fnt-dc01-deployment-complete.webp` — Azure deployment completion.
-- `04-fnt-dc01-overview-running.webp` — VM Overview showing Running status.
-- `05-fnt-dc01-static-private-ip.webp` — IP configuration showing `10.0.0.4 (Static)`.
-
-The intermediate screenshot showing the address as Dynamic is not needed in the portfolio evidence because the final Static state is the relevant result.
-
-Before publishing screenshots, hide personal account information, subscription identifiers, and public IP details. Do not include passwords, keys, or other secrets.
+- Before publishing screenshots, hide personal account information, subscription identifiers, and public IP details where practical.
+- Do not include passwords, keys, or other secrets.
+- Deleting the VM later does not automatically guarantee that separately managed disks, public IP resources, or other billable resources are deleted. Review the resource group at project cleanup.
