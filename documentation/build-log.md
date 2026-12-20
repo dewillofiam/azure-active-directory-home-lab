@@ -4,7 +4,7 @@
 
 **Date:** December 19, 2026  
 **Stage:** Preparing AD infrastructure in Azure  
-**Status:** The first Windows Server VM is deployed and running. Its private IPv4 address is configured as Static. DNS configuration and Active Directory installation are still pending.
+**Status:** The first Windows Server VM is deployed and running. Its private IPv4 address is configured as Static. DNS on the network interface is set to Virtual network inherited. Domain DNS setup and Active Directory installation are still pending.
 
 ### VM configuration
 
@@ -24,6 +24,8 @@
 | Private IP allocation | Static |
 | VM status at verification | Running |
 | VM agent status | Ready |
+| Network interface DNS mode | Virtual network inherited |
+| Custom DNS server on NIC | Not configured |
 | DNS name | Not configured |
 
 ### Deployment verification
@@ -53,6 +55,10 @@ The following files were visible in the GitHub folder `screenshots/azure-infrast
 | `06 fnt dc01 static private ip.png` | IP configuration showing `10.0.0.4 (Static)` |
 
 The GitHub folder listing was checked after upload and showed all six files. The intermediate screenshot showing the private address as Dynamic was not retained as final evidence because the Static configuration is the verified end state.
+
+### Network interface DNS setting
+
+On December 19, 2026, the DNS servers page for network interface `fnt-dc01447` was checked. **Virtual network inherited** was selected, and the custom DNS option was not selected. The applied DNS servers display showed `None` at the time of review. This is the intended temporary configuration before AD DS and DNS are installed on `FNT-DC01`. After the domain controller DNS service is configured, the lab will point the appropriate network interfaces/clients to `10.0.0.4` and verify name resolution.
 
 ### Remaining work in this infrastructure stage
 
