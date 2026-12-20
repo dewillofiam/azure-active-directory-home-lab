@@ -34,8 +34,9 @@ These are planned test accounts. They will be documented as created only after t
 - [x] Deploy Windows Server 2022 virtual machine (`FNT-DC01`).
 - [x] Configure the server's private IPv4 address as Static (`10.0.0.4`).
 - [x] Set the FNT-DC01 network interface DNS mode to Virtual network inherited (temporary, before AD DS/DNS setup).
+- [x] Add an inbound RDP rule restricted to the administrator's current public IP (`/32`) on TCP port `3389`.
+- [ ] Verify the RDP connection from the Windows workstation.
 - [ ] Configure DNS for the domain controller after installing AD DS.
-- [ ] Verify server connectivity and secure remote administration access.
 
 ### Deploying Active Directory
 
@@ -70,7 +71,7 @@ Screenshots and supporting notes are organized by stage:
 - `screenshots/network-testing/`
 - `documentation/`
 
-The verified deployment and static private IP details are recorded in the [Azure build log](documentation/build-log.md).
+The verified deployment, static private IP, inherited DNS mode, and RDP access rule are recorded in the [Azure build log](documentation/build-log.md).
 
 ### Azure infrastructure evidence
 
@@ -82,10 +83,11 @@ The following screenshots are visible in `screenshots/azure-infrastructure/`:
 4. `04 fnt dc01 deployment complete.png`
 5. `05 fnt dc01 overview running.png`
 6. `06 fnt dc01 static private ip.png`
+7. `07 fnt-dc01 dns inherited.png`
 
-The last two screenshots show the VM running and its private IPv4 address configured as Static (`10.0.0.4`). The earlier dynamic-IP intermediate state is not needed as final evidence.
+The screenshots show the resource group and network, successful VM deployment, the VM running, its private IPv4 address configured as Static (`10.0.0.4`), and the NIC DNS mode set to Virtual network inherited. The RDP rule has now been added and is documented in the build log; its screenshot will be added after the image is safely prepared for publication.
 
-Only screenshots that support the current rebuild should be included. Hide personal account information, subscription identifiers, and public IP details before publishing. Never commit passwords, keys, or secrets.
+Only screenshots that support the current rebuild should be included. Hide personal account information, subscription identifiers, public IP details, and source IP addresses before publishing. Never commit passwords, keys, or secrets.
 
 ## Working Method
 
@@ -93,7 +95,8 @@ Each stage will be completed and verified against the original lab checklist bef
 
 ## Security and Cost Notes
 
-- Restrict remote administration access to trusted sources.
+- Restrict remote administration access to trusted sources. The current RDP rule is limited to one public source IP using a `/32` CIDR.
+- A changing home/office public IP may require updating that rule before a later RDP session.
 - Stop and deallocate Azure virtual machines when they are not in use.
 - Check attached disks, public IPs, and other resources for ongoing charges after deallocation.
 - At the end of the project, review and delete all unneeded lab resources.
