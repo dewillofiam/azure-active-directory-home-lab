@@ -4,7 +4,7 @@
 
 **Date:** December 19, 2026  
 **Stage:** Preparing AD infrastructure in Azure  
-**Status:** The first Windows Server VM is deployed and running. Its private IPv4 address is configured as Static. DNS on the network interface is set to Virtual network inherited. A restricted inbound RDP rule has been added. The RDP connection itself has not yet been verified. Domain DNS setup and Active Directory installation are still pending.
+**Status:** The first Windows Server VM is deployed and running. Its private IPv4 address is configured as Static. DNS on the network interface is set to Virtual network inherited. A restricted inbound RDP rule has been added, and a successful RDP sign-in to the server has been verified by opening Server Manager. Domain DNS setup and Active Directory installation are still pending.
 
 ### VM configuration
 
@@ -62,7 +62,7 @@ On December 19, 2026, an inbound security rule was added to network security gro
 | Protocol | TCP |
 | Action | Allow |
 
-The Azure Network settings page subsequently displayed the rule under **Inbound port rules** with port `3389`, protocol TCP, the restricted `/32` source, and action Allow. This verifies that the rule was added. It does not yet verify a successful RDP session. The source IP may change, in which case the rule must be updated to the current trusted public IP before connecting.
+The Azure Network settings page subsequently displayed the rule under **Inbound port rules** with port `3389`, protocol TCP, the restricted `/32` source, and action Allow. This verifies that the rule was added. A later RDP sign-in succeeded, confirming that the rule permits the trusted workstation to reach the server. The source IP may change, in which case the rule must be updated to the current trusted public IP before connecting.
 
 The screenshot should be stored as `screenshots/azure-infrastructure/08 fnt-dc01 rdp rule.png` after sensitive IP information is redacted. The original capture includes public IP values and should not be published unredacted.
 
@@ -81,14 +81,17 @@ The following files were visible in the GitHub folder `screenshots/azure-infrast
 | `07 fnt-dc01 dns inherited.png` | NIC DNS mode set to Virtual network inherited |
 | `08 fnt-dc01 rdp rule.png` | Restricted inbound RDP rule (`Allow-RDP-MyIP`) visible in the NSG rules list |
 
-The screenshot `08 fnt-dc01 rdp rule.png` has now been uploaded and was verified in the GitHub folder listing on December 19, 2026. The screenshot shows the inbound rule in the NSG rules list. The connection itself remains untested.
+The screenshot `08 fnt-dc01 rdp rule.png` has now been uploaded and was verified in the GitHub folder listing on December 19, 2026. The screenshot shows the inbound rule in the NSG rules list. A successful RDP session was subsequently verified on December 19, 2026. The Windows Server desktop loaded and Server Manager opened. The floating RDP connection toolbar in the original screenshot displays the public IP, so that region must be blurred or cropped before the screenshot is uploaded to this public repository.
+
+### Successful RDP sign-in verification
+
+On December 19, 2026, the user connected from the Windows workstation to `FNT-DC01` using Remote Desktop. The Windows Server desktop loaded and the Server Manager Dashboard was visible. This confirms that remote administration access is working through the restricted inbound RDP rule. The original screenshot shows the public IP in the floating RDP toolbar and must be redacted before it is published. Planned evidence filename: `screenshots/azure-infrastructure/09 fnt-dc01 server manager dashboard.webp`.
 
 ### Remaining work in this infrastructure stage
 
-1. Verify the RDP connection from the trusted workstation.
-2. Configure DNS for the Active Directory domain controller after AD DS installation.
-3. Verify server connectivity and name resolution.
-4. Continue with AD DS installation and domain creation only after network configuration is verified.
+1. Configure DNS for the Active Directory domain controller after AD DS installation.
+2. Verify server connectivity and name resolution.
+3. Continue with AD DS installation and domain creation only after network configuration is verified.
 
 ### Security and cost notes
 
