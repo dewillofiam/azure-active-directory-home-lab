@@ -4,9 +4,7 @@
 
 **Status: Fresh rebuild in progress**
 
-This repository documents a new Azure Active Directory home lab for a fictional financial institution, First National Bank (FNTBANK).
-
-The environment is being rebuilt from scratch. No existing server or domain controller is being assumed. The first server being prepared is named `FNT-DC01`.
+This repository documents a new Azure Active Directory home lab for a fictional financial institution, First National Bank (FNTBANK). The environment is being rebuilt from scratch, starting with the Azure network and the first Windows Server VM.
 
 ## Project Goals
 
@@ -31,11 +29,12 @@ These are planned test accounts. They will be documented as created only after t
 
 ### Preparing AD infrastructure in Azure
 
-- [ ] Create Azure resource group.
-- [ ] Create virtual network and subnet.
-- [ ] Deploy the first Windows Server 2022 virtual machine (`FNT-DC01`).
-- [ ] Configure and verify the server's private IP and DNS.
-- [ ] Verify server connectivity.
+- [x] Create Azure resource group (`FNTBANK-RG`).
+- [x] Create virtual network (`FNTBANK-VNET`) and subnet (`default`, `10.0.0.0/24`).
+- [x] Deploy the first Windows Server 2022 virtual machine (`FNT-DC01`).
+- [x] Configure the server's private IPv4 address as Static (`10.0.0.4`).
+- [ ] Configure DNS for the domain controller.
+- [ ] Verify server connectivity and remote administration access.
 
 ### Deploying Active Directory
 
@@ -58,11 +57,9 @@ These are planned test accounts. They will be documented as created only after t
 - [ ] Inspect ICMP, SSH, DHCP, DNS, and RDP traffic with Wireshark.
 - [ ] Test the effect of Azure network security group rules on connectivity.
 
-- [ ] Add evidence and notes for each completed stage.
-
 ## Screenshot and Documentation Structure
 
-Screenshots and supporting notes will be added as each stage is completed:
+Screenshots and supporting notes are organized by stage:
 
 - `screenshots/azure-infrastructure/`
 - `screenshots/networking-dns/`
@@ -72,17 +69,24 @@ Screenshots and supporting notes will be added as each stage is completed:
 - `screenshots/network-testing/`
 - `documentation/`
 
-The first server's Review + create settings are recorded in [the build log](documentation/build-log.md). The VM has **not** yet been deployed. The corresponding screenshot should be saved as `screenshots/azure-infrastructure/02-fnt-dc01-review-create.webp` after sensitive details are hidden.
+The verified deployment and static private IP details are recorded in the [Azure build log](documentation/build-log.md).
 
-Only screenshots that support the current rebuild will be added. Passwords, credentials, public IP addresses, subscription identifiers, and personal connection details must be hidden before uploading.
+Screenshots for the current infrastructure stage are planned with these names:
+
+- `02-fnt-dc01-review-create.webp`
+- `03-fnt-dc01-deployment-complete.webp`
+- `04-fnt-dc01-overview-running.webp`
+- `05-fnt-dc01-static-private-ip.webp`
+
+Only screenshots that support the current rebuild should be included. Hide personal account information, subscription identifiers, and public IP details before publishing. Never commit passwords, keys, or secrets.
 
 ## Working Method
 
-Each stage will be completed and verified against the original lab checklist before moving to the next one. Screenshots will be reviewed, given descriptive filenames, and uploaded to the matching folder. This README will reflect verified progress only.
+Each stage will be completed and verified against the original lab checklist before moving to the next one. Screenshots will be reviewed and documented as the work progresses. This README reflects verified progress only.
 
 ## Security and Cost Notes
 
-- Do not commit passwords, private keys, secrets, or sensitive connection information.
 - Restrict remote administration access to trusted sources.
 - Stop and deallocate Azure virtual machines when they are not in use.
 - Check attached disks, public IPs, and other resources for ongoing charges after deallocation.
+- At the end of the project, review and delete all unneeded lab resources.
