@@ -119,9 +119,7 @@ On December 19, 2026, the user connected from the Windows workstation to `FNT-DC
 
 ### Current screenshot evidence
 
-The latest verification screenshot shows Active Directory Users and Computers with `fntbank.local` expanded. The screenshot was reviewed in the conversation but has **not yet been uploaded to GitHub**. Before publishing it, redact the public IP displayed in the Remote Desktop connection toolbar.
-
-Suggested filename: `screenshots/active-directory/01 fntbank domain verified.webp`
+The verification screenshot shows Active Directory Users and Computers with `fntbank.local` expanded. The screenshot was redacted and uploaded successfully to GitHub as `screenshots/active-directory/01 fntbank domain verified.png`. The GitHub folder listing was checked on December 19, 2026, and showed the file in the correct location.
 
 ### Next tasks
 
