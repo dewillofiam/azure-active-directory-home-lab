@@ -2,7 +2,7 @@
 
 ## Project Status
 
-**Status: Fresh rebuild in progress**
+**Status: Part 2 in progress — Windows client deployed; connectivity and domain join pending**
 
 This repository documents a new Azure Active Directory home lab for a fictional financial institution, First National Bank (FNTBANK). The environment is being rebuilt from scratch, beginning with Azure infrastructure and the first Windows Server virtual machine.
 
@@ -27,7 +27,7 @@ These are planned test accounts. They will be documented as created only after t
 
 ## Progress Tracker
 
-### Preparing AD infrastructure in Azure
+### Part 1: Build the domain controller
 
 - [x] Create Azure resource group (`FNTBANK-RG`).
 - [x] Create virtual network (`FNTBANK-VNET`) and subnet (`default`, `10.0.0.0/24`).
@@ -38,12 +38,20 @@ These are planned test accounts. They will be documented as created only after t
 - [x] Verify the RDP connection from the Windows workstation. (Successful sign-in verified; Server Manager dashboard opened.)
 - [ ] Configure DNS for the domain controller after installing AD DS.
 
-### Deploying Active Directory
-
 - [x] Install AD DS and DNS Server roles on `FNT-DC01`.
 - [x] Create the `fntbank.local` domain and promote `FNT-DC01` to a domain controller.
+### Part 2: Build and connect the Windows client
+
+- [x] Deploy Windows 11 Pro VM `Client-1` in Central US, `FNTBANK-VNET`, subnet `default`, without a public IP.
+- [x] Configure static private IPv4 address `10.0.0.5` in Azure.
+- [x] Configure custom NIC DNS server `10.0.0.4` (Windows adoption not yet verified).
+- [ ] Restart Client-1 and establish secure access.
+- [ ] Test connectivity with `ping` and verify DNS using `ipconfig /all` and name resolution.
+- [ ] Join Client-1 to `fntbank.local` and verify domain membership.
+
+### Part 3: Organizational units and identity administration
+
 - [ ] Create organizational units and a separate administrative account.
-- [ ] Deploy a Windows client and join it to the domain.
 - [ ] Create employee accounts and department groups.
 
 ### Account security
@@ -86,9 +94,17 @@ The following screenshots are visible in `screenshots/azure-infrastructure/`:
 7. `07 fnt-dc01 dns inherited.png`
 8. `08 fnt-dc01 rdp rule.png`
 
-The screenshots show the resource group and network, successful VM deployment, the VM running, its private IPv4 address configured as Static (`10.0.0.4`), the NIC DNS mode set to Virtual network inherited, and the restricted inbound RDP rule. A successful RDP session was then verified by signing in to `FNT-DC01` and opening Server Manager. The corresponding screenshot is pending redaction and upload.
+The screenshots show the resource group and network, successful VM deployment, the VM running, its private IPv4 address configured as Static (`10.0.0.4`), the NIC DNS mode set to Virtual network inherited, and the restricted inbound RDP rule. A successful RDP session was then verified by signing in to `FNT-DC01` and opening Server Manager. The corresponding screenshot is now present: [Server Manager dashboard](screenshots/azure-infrastructure/09%20fnt-dc01%20server%20manager%20dashboard%20.png).
 
 Only screenshots that support the current rebuild should be included. Hide personal account information, subscription identifiers, public IP details, and source IP addresses before publishing. The Server Manager screenshot's floating RDP toolbar must be redacted before upload. Never commit passwords, keys, or secrets.
+
+### Client-1 screenshot evidence
+
+- [Client-1 running](screenshots/azure-infrastructure/10%20client-1%20overview%20running.png)
+- [Client-1 static private IP](screenshots/networking-dns/client%201%20static%20private%20ip%20redacted.png)
+- [Client-1 custom DNS](screenshots/networking-dns/11%20client-1%20custom%20dns%20redacted%20%281%29.png)
+
+All three files are present in the main branch. File presence was verified; published image redactions were not independently re-inspected. DNS resolution and domain membership remain pending.
 
 ## Working Method
 
