@@ -131,7 +131,7 @@ The verification screenshot shows Active Directory Users and Computers with `fnt
 
 ## Part 2: Windows client deployment and network configuration
 
-**Status:** Client-1 deployed and running at verification; static IP and custom DNS configured in Azure. Guest DNS adoption, connectivity and domain membership are pending.
+**Status:** Client-1 deployed and running at verification; static IP and custom DNS configured in Azure. Guest DNS adoption and connectivity verified on December 31, 2026; domain membership pending.
 
 | Setting | Value |
 |---|---|
@@ -150,11 +150,27 @@ The verification screenshot shows Active Directory Users and Computers with `fnt
 - [Client-1 static private IP](../screenshots/networking-dns/client%201%20static%20private%20ip%20redacted.png)
 - [Client-1 custom DNS](../screenshots/networking-dns/11%20client-1%20custom%20dns%20redacted%20%281%29.png)
 
-File presence was verified, not the published image redactions. The Azure DNS page showed the custom setting, but applied DNS and guest resolution have not been verified. The VM agent was Not Ready at initial overview verification and needs rechecking.
+File presence was verified, not the published image redactions. The Azure DNS page showed the custom setting; subsequent guest verification confirmed DNS adoption and name resolution. The VM agent was Not Ready at initial overview verification and needs rechecking.
+
+### Client connectivity and DNS verification (December 31, 2026)
+
+| Test | Observed result |
+|---|---|
+| hostname | Client-1 |
+| ping 10.0.0.4 | 4 sent, 4 received, 0% loss, average 4 ms |
+| ipconfig /all | IPv4 10.0.0.5; mask 255.255.255.0; gateway 10.0.0.1; DNS 10.0.0.4; DHCP enabled |
+| nslookup fntbank.local | DNS server fnt-dc01.internal.cloudapp.net (10.0.0.4); domain resolved to 10.0.0.4 |
+
+Azure delivers the reserved private IP through DHCP. Remote Desktop access was observed after the reported restart, but its connection path and current public exposure were not independently verified. The earlier no-public-IP setting describes deployment, not necessarily current configuration.
+
+- [Client-1 connectivity test](../screenshots/network-testing/Windows%2011%20Network%20Connectivity%20Test.png)
+- [Client-1 DNS configuration verification](../screenshots/networking-dns/14%20client-1%20dns%20verification.png)
+- [Client-1 DNS resolution verification](../screenshots/networking-dns/15%20client-1%20dns%20resolution%20verification.png)
+
+The three screenshot files were verified in the repository; their published redactions were not independently re-inspected.
 
 ### Next steps
 
-1. Restart Client-1 to pick up DNS settings.
-2. Establish secure access without exposing Client-1 to public RDP.
-3. Verify connectivity and DNS using ping, ipconfig /all and name resolution.
-4. Join fntbank.local and verify domain membership before Part 3.
+1. Complete the domain join to fntbank.local. The authorized credentials prompt has appeared; success is not yet verified.
+2. Restart as required and verify domain membership before Part 3.
+3. Recheck current remote access exposure and VM agent status; domain controller NIC DNS configuration remains separately unverified.
