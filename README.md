@@ -2,7 +2,7 @@
 
 ## Project Status
 
-**Status: Part 2 in progress — Windows client deployed; connectivity and domain join pending**
+**Status: Part 2 in progress: Windows client deployed; connectivity and DNS verified; domain join pending**
 
 This repository documents a new Azure Active Directory home lab for a fictional financial institution, First National Bank (FNTBANK). The environment is being rebuilt from scratch, beginning with Azure infrastructure and the first Windows Server virtual machine.
 
@@ -44,9 +44,9 @@ These are planned test accounts. They will be documented as created only after t
 
 - [x] Deploy Windows 11 Pro VM `Client-1` in Central US, `FNTBANK-VNET`, subnet `default`, without a public IP.
 - [x] Configure static private IPv4 address `10.0.0.5` in Azure.
-- [x] Configure custom NIC DNS server `10.0.0.4` (Windows adoption not yet verified).
-- [ ] Restart Client-1 and establish secure access.
-- [ ] Test connectivity with `ping` and verify DNS using `ipconfig /all` and name resolution.
+- [x] Configure custom NIC DNS server `10.0.0.4` (Windows adoption verified).
+- [x] Restart Client-1 and verify Remote Desktop access (connection path and exposure not independently verified).
+- [x] Test connectivity with `ping` and verify DNS using `ipconfig /all` and name resolution.
 - [ ] Join Client-1 to `fntbank.local` and verify domain membership.
 
 ### Part 3: Organizational units and identity administration
@@ -104,7 +104,11 @@ Only screenshots that support the current rebuild should be included. Hide perso
 - [Client-1 static private IP](screenshots/networking-dns/client%201%20static%20private%20ip%20redacted.png)
 - [Client-1 custom DNS](screenshots/networking-dns/11%20client-1%20custom%20dns%20redacted%20%281%29.png)
 
-All three files are present in the main branch. File presence was verified; published image redactions were not independently re-inspected. DNS resolution and domain membership remain pending.
+- [Client-1 connectivity test](screenshots/network-testing/Windows%2011%20Network%20Connectivity%20Test.png)
+- [Client-1 DNS configuration verification](screenshots/networking-dns/14%20client-1%20dns%20verification.png)
+- [Client-1 DNS resolution verification](screenshots/networking-dns/15%20client-1%20dns%20resolution%20verification.png)
+
+Client-1 successfully pinged 10.0.0.4 (4 replies, 0% loss, 4 ms average). Windows reports IPv4 10.0.0.5, subnet mask 255.255.255.0, gateway 10.0.0.1 and DNS server 10.0.0.4. The query `nslookup fntbank.local` returned 10.0.0.4. Screenshot file presence was verified; published redactions were not independently re-inspected. Domain join has reached the credential prompt; successful membership remains unverified.
 
 ## Working Method
 
