@@ -2,7 +2,7 @@
 
 ## Project Status
 
-**Status: Part 2 in progress: Windows client deployed; connectivity and DNS verified; domain join pending**
+**Status: Part 2 complete: Windows client deployed, connectivity and DNS verified, and domain membership confirmed**
 
 This repository documents a new Azure Active Directory home lab for a fictional financial institution, First National Bank (FNTBANK). The environment is being rebuilt from scratch, beginning with Azure infrastructure and the first Windows Server virtual machine.
 
@@ -47,7 +47,8 @@ These are planned test accounts. They will be documented as created only after t
 - [x] Configure custom NIC DNS server `10.0.0.4` (Windows adoption verified).
 - [x] Restart Client-1 and verify Remote Desktop access (connection path and exposure not independently verified).
 - [x] Test connectivity with `ping` and verify DNS using `ipconfig /all` and name resolution.
-- [ ] Join Client-1 to `fntbank.local` and verify domain membership.
+- [x] Join Client-1 to `fntbank.local`.
+- [x] Restart Client-1 and verify domain membership using `systeminfo`.
 
 ### Part 3: Organizational units and identity administration
 
@@ -108,7 +109,10 @@ Only screenshots that support the current rebuild should be included. Hide perso
 - [Client-1 DNS configuration verification](screenshots/networking-dns/14%20client-1%20dns%20verification.png)
 - [Client-1 DNS resolution verification](screenshots/networking-dns/15%20client-1%20dns%20resolution%20verification.png)
 
-Client-1 successfully pinged 10.0.0.4 (4 replies, 0% loss, 4 ms average). Windows reports IPv4 10.0.0.5, subnet mask 255.255.255.0, gateway 10.0.0.1 and DNS server 10.0.0.4. The query `nslookup fntbank.local` returned 10.0.0.4. Screenshot file presence was verified; published redactions were not independently re-inspected. Domain join has reached the credential prompt; successful membership remains unverified.
+Client-1 successfully pinged 10.0.0.4 (4 replies, 0% loss, 4 ms average). Windows reports IPv4 10.0.0.5, subnet mask 255.255.255.0, gateway 10.0.0.1 and DNS server 10.0.0.4. The query `nslookup fntbank.local` returned 10.0.0.4. Screenshot file presence was verified; published redactions were not independently re-inspected. Windows displayed the domain welcome message. After the reported restart, `systeminfo | findstr /B /C:"Domain"` returned `fntbank.local`, confirming domain membership.
+
+- [Successful Client-1 domain join](screenshots/client-domain-join/01%20client-1%20domain%20join%20successful.png)
+- [Client-1 domain membership after restart](screenshots/client-domain-join/02%20client-1%20domain%20membership%20verified.png)
 
 ## Working Method
 
