@@ -131,7 +131,7 @@ The verification screenshot shows Active Directory Users and Computers with `fnt
 
 ## Part 2: Windows client deployment and network configuration
 
-**Status:** Client-1 deployed and running at verification; static IP and custom DNS configured in Azure. Guest DNS adoption and connectivity verified on December 31, 2026; domain membership pending.
+**Status:** Client-1 deployed and running at verification; static IP and custom DNS configured in Azure. Guest DNS adoption, connectivity and domain membership verified on December 31, 2026.
 
 | Setting | Value |
 |---|---|
@@ -171,6 +171,14 @@ The three screenshot files were verified in the repository; their published reda
 
 ### Next steps
 
-1. Complete the domain join to fntbank.local. The authorized credentials prompt has appeared; success is not yet verified.
-2. Restart as required and verify domain membership before Part 3.
-3. Recheck current remote access exposure and VM agent status; domain controller NIC DNS configuration remains separately unverified.
+1. Domain join and post-restart membership verification completed (see below).
+2. Recheck current remote access exposure and VM agent status; domain controller NIC DNS configuration remains separately unverified.
+
+### Domain join and post-restart verification (December 31, 2026)
+
+Client-1 was joined to `fntbank.local` using System Properties and authorized domain credentials. Windows displayed the welcome message confirming the join. Following the reported restart, the command `systeminfo | findstr /B /C:"Domain"` returned `Domain: fntbank.local`, confirming membership. No credentials are recorded.
+
+- [Successful Client-1 domain join](../screenshots/client-domain-join/01%20client-1%20domain%20join%20successful.png)
+- [Client-1 domain membership after restart](../screenshots/client-domain-join/02%20client-1%20domain%20membership%20verified.png)
+
+Both evidence files were verified present on the main branch; published redactions were not independently re-inspected. Part 2 technical tasks are complete. Domain user sign-in and secure-channel testing have not been separately verified. Next planned stage: Part 3, organizational units and identity administration, preserving the existing checklist and fictional departments.
