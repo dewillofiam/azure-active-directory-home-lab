@@ -85,7 +85,7 @@ The screenshot `08 fnt-dc01 rdp rule.png` has now been uploaded and was verified
 
 ### Successful RDP sign-in verification
 
-On December 19, 2026, the user connected from the Windows workstation to `FNT-DC01` using Remote Desktop. The Windows Server desktop loaded and the Server Manager Dashboard was visible. This confirms that remote administration access is working through the restricted inbound RDP rule. The original screenshot shows the public IP in the floating RDP toolbar and must be redacted before it is published. Planned evidence filename after redaction: `screenshots/azure-infrastructure/09 fnt-dc01 server manager dashboard.webp`. The image has not yet been uploaded to GitHub.
+On December 19, 2026, the user connected from the Windows workstation to `FNT-DC01` using Remote Desktop. The Windows Server desktop loaded and the Server Manager Dashboard was visible. This confirms that remote administration access is working through the restricted inbound RDP rule. The original screenshot shows the public IP in the floating RDP toolbar and must be redacted before it is published. The screenshot is now present at [Server Manager dashboard](../screenshots/azure-infrastructure/09%20fnt-dc01%20server%20manager%20dashboard%20.png). Published redaction has not been independently re-inspected.
 
 ### Remaining work in this infrastructure stage
 
@@ -123,9 +123,38 @@ The verification screenshot shows Active Directory Users and Computers with `fnt
 
 ### Next tasks
 
-1. Create the departmental organizational units: IT, Finance, and Management.
-2. Verify the OU structure.
-3. Create the planned employee accounts and assign them to the appropriate departments.
-4. Continue with the account-security and network-activity exercises in the original lab checklist.
+1. Complete Part 2: build and connect Client-1, including DNS and connectivity verification and domain join.
+2. Then create departmental organizational units, the separate administrative account, and planned employee accounts.
+3. Continue with account-security and network-activity exercises in the original checklist.
 
 **Progress note:** This section records the later, verified AD DS installation and domain-promotion progress. It supersedes the earlier build-log statements that AD DS installation and domain creation were still pending. The earlier Azure infrastructure and networking records remain as historical evidence.
+
+## Part 2: Windows client deployment and network configuration
+
+**Status:** Client-1 deployed and running at verification; static IP and custom DNS configured in Azure. Guest DNS adoption, connectivity and domain membership are pending.
+
+| Setting | Value |
+|---|---|
+| VM | Client-1 |
+| OS | Windows 11 Pro |
+| Region | Central US |
+| Resource group | FNTBANK-RG |
+| VNet / subnet | FNTBANK-VNET / default (10.0.0.0/24) |
+| Private IP | 10.0.0.5 (Static) |
+| Public IP | None |
+| Custom NIC DNS | 10.0.0.4 (FNT-DC01) |
+
+### Evidence verified in GitHub on December 31, 2026
+
+- [Client-1 running](../screenshots/azure-infrastructure/10%20client-1%20overview%20running.png)
+- [Client-1 static private IP](../screenshots/networking-dns/client%201%20static%20private%20ip%20redacted.png)
+- [Client-1 custom DNS](../screenshots/networking-dns/11%20client-1%20custom%20dns%20redacted%20%281%29.png)
+
+File presence was verified, not the published image redactions. The Azure DNS page showed the custom setting, but applied DNS and guest resolution have not been verified. The VM agent was Not Ready at initial overview verification and needs rechecking.
+
+### Next steps
+
+1. Restart Client-1 to pick up DNS settings.
+2. Establish secure access without exposing Client-1 to public RDP.
+3. Verify connectivity and DNS using ping, ipconfig /all and name resolution.
+4. Join fntbank.local and verify domain membership before Part 3.
