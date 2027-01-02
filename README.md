@@ -2,7 +2,7 @@
 
 ## Project Status
 
-**Status: Part 2 complete: Windows client deployed, connectivity and DNS verified, and domain membership confirmed**
+**Status: Part 3 complete: departmental OUs, delegated administration, employee accounts and security groups configured and verified; account security next**
 
 This repository documents a new Azure Active Directory home lab for a fictional financial institution, First National Bank (FNTBANK). The environment is being rebuilt from scratch, beginning with Azure infrastructure and the first Windows Server virtual machine.
 
@@ -23,7 +23,7 @@ The environment represents a small bank with three fictional departments:
 - **Finance:** Michael Johnson (`mjohnson`)
 - **Management:** Sarah Williams (`swilliams`)
 
-These are planned test accounts. They will be documented as created only after that work is completed.
+These fictional test accounts have been created and verified as enabled in Active Directory.
 
 ## Progress Tracker
 
@@ -52,8 +52,10 @@ These are planned test accounts. They will be documented as created only after t
 
 ### Part 3: Organizational units and identity administration
 
-- [ ] Create organizational units and a separate administrative account.
-- [ ] Create employee accounts and department groups.
+- [x] Create organizational units and a separate administrative account.
+- [x] Configure departmental administrative delegation and inspect permission entries.
+- [x] Create employee accounts and department groups.
+- [x] Assign employees to their departmental security groups and verify group scope, category and membership.
 
 ### Account security
 
@@ -113,6 +115,38 @@ Client-1 successfully pinged 10.0.0.4 (4 replies, 0% loss, 4 ms average). Window
 
 - [Successful Client-1 domain join](screenshots/client-domain-join/01%20client-1%20domain%20join%20successful.png)
 - [Client-1 domain membership after restart](screenshots/client-domain-join/02%20client-1%20domain%20membership%20verified.png)
+
+### Part 3 verification results
+
+The IT, Finance and Management organizational units (OUs) and separate `IAMADMIN` account were created. The Delegation of Control Wizard was used to select user and group management tasks for IAMADMIN in each departmental OU, including password resets, reading user information and modifying group membership. PowerShell `Get-Acl` showed Allow entries for IAMADMIN in all three OUs, including GenericAll and CreateChild/DeleteChild. The displayed ACL output does not establish object-type or inheritance scope, and effective delegated access has not been functionally tested.
+
+| Department | Employee | Username | Security group | Scope | Category |
+|---|---|---|---|---|---|
+| Finance | Michael Johnson | `mjohnson` | Finance Users | Global | Security |
+| IT | John Smith | `jsmith` | IT Support | Global | Security |
+| Management | Sarah Williams | `swilliams` | Management Users | Global | Security |
+
+`Get-ADUser` confirmed all three employee accounts were enabled. Group membership was checked in Active Directory Users and Computers and verified with `Get-ADGroup` and `Get-ADGroupMember`. These checks confirm the configured group assignments, not effective resource access. All 18 Active Directory screenshot files are present on main; published image redactions were not independently inspected.
+
+### Part 3 screenshot evidence
+
+- [departmental organizational units created](screenshots/active-directory/02%20departmental%20organizational%20units%20created.png)
+- [iam admin account created](screenshots/active-directory/03%20iam%20admin%20account%20created.png)
+- [iam admin IT delegation](screenshots/active-directory/04%20iam%20admin%20IT%20delegation.png)
+- [iam admin management delegation](screenshots/active-directory/05%20iam%20admin%20management%20delegation.png)
+- [iam admin finance delegation](screenshots/active-directory/06%20iam%20admin%20finance%20delegation.png)
+- [iam admin delegation verification](screenshots/active-directory/07%20iam%20admin%20delegation%20verification.png)
+- [michael johnson finance account created](screenshots/active-directory/08%20michael%20johnson%20finance%20account%20created.png)
+- [john smith IT account created](screenshots/active-directory/09%20john%20smith%20IT%20account%20created.png)
+- [sarah williams management account created](screenshots/active-directory/10%20sarah%20williams%20management%20account%20created.png)
+- [employee accounts powershell verification](screenshots/active-directory/11%20employee%20accounts%20powershell%20verification.png)
+- [management security group created](screenshots/active-directory/12%20management%20security%20group%20created.png)
+- [IT support security group created](screenshots/active-directory/13%20IT%20support%20security%20group%20created.png)
+- [finance security group created](screenshots/active-directory/14%20finance%20security%20group%20created.png)
+- [finance group membership verified](screenshots/active-directory/15%20finance%20group%20membership%20verified.png)
+- [IT support group membership verified](screenshots/active-directory/16%20IT%20support%20group%20membership%20verified.png)
+- [management users group membership verified](screenshots/active-directory/17%20management%20users%20group%20membership%20verified.png)
+- [security groups powershell verification](screenshots/active-directory/18%20security%20groups%20powershell%20verification.png)
 
 ## Working Method
 
