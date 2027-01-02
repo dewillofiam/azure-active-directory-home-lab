@@ -36,7 +36,7 @@ These fictional test accounts have been created and verified as enabled in Activ
 - [x] Set the FNT-DC01 network interface DNS mode to Virtual network inherited (temporary, before AD DS/DNS setup).
 - [x] Add an inbound RDP rule restricted to the administrator's current public IP (`/32`) on TCP port `3389`.
 - [x] Verify the RDP connection from the Windows workstation. (Successful sign-in verified; Server Manager dashboard opened.)
-- [ ] Configure DNS for the domain controller after installing AD DS.
+- [x] Configure DNS for the domain controller after installing AD DS (guest configuration and DNS diagnostics verified).
 
 - [x] Install AD DS and DNS Server roles on `FNT-DC01`.
 - [x] Create the `fntbank.local` domain and promote `FNT-DC01` to a domain controller.
@@ -100,6 +100,13 @@ The following screenshots are visible in `screenshots/azure-infrastructure/`:
 The screenshots show the resource group and network, successful VM deployment, the VM running, its private IPv4 address configured as Static (`10.0.0.4`), the NIC DNS mode set to Virtual network inherited, and the restricted inbound RDP rule. A successful RDP session was then verified by signing in to `FNT-DC01` and opening Server Manager. The corresponding screenshot is now present: [Server Manager dashboard](screenshots/azure-infrastructure/09%20fnt-dc01%20server%20manager%20dashboard%20.png).
 
 Only screenshots that support the current rebuild should be included. Hide personal account information, subscription identifiers, public IP details, and source IP addresses before publishing. The Server Manager screenshot's floating RDP toolbar must be redacted before upload. Never commit passwords, keys, or secrets.
+
+### Domain controller DNS verification
+
+On January 2, 2027, `ipconfig /all` on FNT-DC01 showed IPv4 `10.0.0.4`, DNS suffix `fntbank.local`, and local DNS resolvers `::1` and `127.0.0.1`. The domain controller diagnostic reported successful Connectivity and DNS tests for FNT-DC01 and a DNS pass for fntbank.local. The Basic DNS test warned that the adapter uses a dynamic IP. Azure had previously verified static private IP allocation at the NIC; Windows receives that reserved address through DHCP, which explains the warning. No guest static IP change is required on that evidence. The current Azure NIC DNS mode was not independently rechecked. Screenshot presence was verified; published redactions were not independently inspected.
+
+- [Domain controller DNS configuration](screenshots/networking-dns/16%20fnt-dc01%20dns%20configuration%20verified.png)
+- [Domain controller DNS diagnostics](screenshots/networking-dns/17%20fnt-dc01%20dns%20diagnostic%20verification.png)
 
 ### Client-1 screenshot evidence
 
