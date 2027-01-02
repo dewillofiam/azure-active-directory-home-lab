@@ -172,7 +172,7 @@ The three screenshot files were verified in the repository; their published reda
 ### Next steps
 
 1. Domain join and post-restart membership verification completed (see below).
-2. Recheck current remote access exposure and VM agent status; domain controller NIC DNS configuration remains separately unverified.
+2. Recheck current remote access exposure and VM agent status; see the January 2 domain controller DNS verification below for guest DNS results.
 
 ### Domain join and post-restart verification (December 31, 2026)
 
@@ -223,4 +223,15 @@ The IT, Finance and Management organizational units (OUs) and separate `IAMADMIN
 
 ### Next stage
 
-Account security administration: configure account lockout policy, test lockout and unlock, practice password resets, disable and re-enable accounts, and inspect relevant event logs in checklist order. Domain controller NIC DNS, current remote access exposure and Client-1 VM agent status remain separately unverified.
+Account security administration: configure account lockout policy, test lockout and unlock, practice password resets, disable and re-enable accounts, and inspect relevant event logs in checklist order. Current Azure NIC DNS mode, remote access exposure and Client-1 VM agent status remain separately unverified.
+
+## Part 1 follow-up: Domain controller DNS verification
+
+**Date:** January 2, 2027  
+**Status:** Guest DNS configuration and diagnostic verification complete; Part 1 DNS checklist item closed.
+
+On January 2, 2027, `ipconfig /all` on FNT-DC01 showed IPv4 `10.0.0.4`, DNS suffix `fntbank.local`, and local DNS resolvers `::1` and `127.0.0.1`. The domain controller diagnostic reported successful Connectivity and DNS tests for FNT-DC01 and a DNS pass for fntbank.local. The Basic DNS test warned that the adapter uses a dynamic IP. Azure had previously verified static private IP allocation at the NIC; Windows receives that reserved address through DHCP, which explains the warning. No guest static IP change is required on that evidence. The current Azure NIC DNS mode was not independently rechecked. Screenshot presence was verified; published redactions were not independently inspected.
+
+- [Domain controller DNS configuration](../screenshots/networking-dns/16%20fnt-dc01%20dns%20configuration%20verified.png)
+- [Domain controller DNS diagnostics](../screenshots/networking-dns/17%20fnt-dc01%20dns%20diagnostic%20verification.png)
+
